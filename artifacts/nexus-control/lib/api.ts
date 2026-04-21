@@ -45,6 +45,11 @@ export class ApiClient {
     return this.request<SystemStats>("GET", "/system/stats");
   }
 
+  // --- Server info (onglet dédié) ---
+  getServerInfo() {
+    return this.request<ServerInfo>("GET", "/server/info");
+  }
+
   // --- Files ---
   listFiles(path: string = "/") {
     return this.request<FileEntry[]>("GET", `/files/list?path=${encodeURIComponent(path)}`);
@@ -84,7 +89,10 @@ export class ApiClient {
   }
 }
 
-// --- Types ---
+// ============================================================
+// Types
+// ============================================================
+
 export interface Service {
   name: string;
   status: "running" | "stopped" | "error";
@@ -152,4 +160,73 @@ export interface TailscaleStatus {
   };
   peers: number;
   version?: string;
+}
+
+/** Informations complètes du phone-server Android */
+export interface ServerInfo {
+  // Batterie
+  battery: {
+    level: number;            // 0-100 %
+    charging: boolean;
+    status: string;           // "Charging" | "Discharging" | "Full" | "Not charging"
+    temperature: number;      // °C
+    voltage?: number;         // mV
+    current?: number;         // µA (positif = charge, négatif = décharge)
+    health?: string;          // "Good" | "Overheat" | ...
+  };
+
+  // Uptime
+  uptime: {
+    seconds: number;          // Secondes depuis le boot
+    formatted: string;        // "3j 4h 12m"
+    bootTime: string;         // ISO 8601 datetime du dernier démarrage
+    totalUptime?: string;     // Uptime cumulatif (si dispo)
+  };
+
+  // Système
+  system: {
+    deviceName: string;       // ex: "Pixel 7 Pro"
+    model: string;            // ex: "Google Pixel 7 Pro"
+    androidVersion: string;   // ex: "Android 14"
+    hostname: string;         // ex: "pixel-7-pro"
+    tailscaleIp: string;      // ex: "100.x.x.x"
+    cpuPercent: number;       // 0-100
+    ramPercent: number;       // 0-100
+    ramUsed: number;          // bytes
+    ramTotal: number;         // bytes
+    diskFree: number;         // bytes
+    diskTotal: number;        // bytes
+    cpuTemp?: number;         // °C
+    networkRx: number;        // bytes/s
+    networkTx: number;        // bytes/s
+    networkInterface: string;
+  };
+
+  // Connectivité
+  connectivity: {
+    wifiConnected: boolean;
+    wifiSsid?: string;
+    wifiSignal?: number;      // dBm
+    macAddress?: string;
+    tailnetLatency?: number;  // ms
+    activeServices: number;   // nombre de services actifs
+    lastSync: string;         // ISO 8601 datetime dernière synchro
+  };
+
+  // Sécurité Tailscale
+  security: {
+    tailscaleConnected: boolean;
+    tailscaleStatus: string;  // "Connected" | "Disconnected" | "Authenticating"
+    connectedDevices: number;
+    lastAclUpdate?: string;   // ISO 8601
+    exposedPorts: ExposedPort[];
+    authKey?: string;         // masqué
+  };
+}
+
+export interface ExposedPort {
+  port: number;
+  protocol: "tcp" | "udp";
+  service?: string;
+  description?: string;
 }

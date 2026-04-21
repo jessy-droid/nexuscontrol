@@ -13,8 +13,12 @@ function NativeTabLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <Icon sf={{ default: "house", selected: "house.fill" }} />
+        <Icon sf={{ default: "cpu", selected: "cpu.fill" }} />
         <Label>Services</Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="serverinfo">
+        <Icon sf={{ default: "info.circle", selected: "info.circle.fill" }} />
+        <Label>Serveur</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="monitoring">
         <Icon sf={{ default: "chart.bar", selected: "chart.bar.fill" }} />
@@ -22,7 +26,7 @@ function NativeTabLayout() {
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="files">
         <Icon sf={{ default: "folder", selected: "folder.fill" }} />
-        <Label>Files</Label>
+        <Label>Fichiers</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="scripts">
         <Icon sf={{ default: "terminal", selected: "terminal.fill" }} />
@@ -34,7 +38,7 @@ function NativeTabLayout() {
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
         <Icon sf={{ default: "gearshape", selected: "gearshape.fill" }} />
-        <Label>Settings</Label>
+        <Label>Réglages</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
@@ -72,7 +76,7 @@ function ClassicTabLayout() {
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.tabBar }]} />
           ) : null,
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: 9,
           fontFamily: "Inter_500Medium",
         },
       }}
@@ -83,9 +87,21 @@ function ClassicTabLayout() {
           title: "Services",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="cpu" tintColor={color} size={22} />
+              <SymbolView name="cpu" tintColor={color} size={20} />
             ) : (
-              <Feather name="cpu" size={20} color={color} />
+              <Feather name="cpu" size={18} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="serverinfo"
+        options={{
+          title: "Serveur",
+          tabBarIcon: ({ color }) =>
+            isIOS ? (
+              <SymbolView name="info.circle" tintColor={color} size={20} />
+            ) : (
+              <Feather name="info" size={18} color={color} />
             ),
         }}
       />
@@ -95,21 +111,21 @@ function ClassicTabLayout() {
           title: "Monitor",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="chart.bar" tintColor={color} size={22} />
+              <SymbolView name="chart.bar" tintColor={color} size={20} />
             ) : (
-              <Feather name="activity" size={20} color={color} />
+              <Feather name="activity" size={18} color={color} />
             ),
         }}
       />
       <Tabs.Screen
         name="files"
         options={{
-          title: "Files",
+          title: "Fichiers",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="folder" tintColor={color} size={22} />
+              <SymbolView name="folder" tintColor={color} size={20} />
             ) : (
-              <Feather name="folder" size={20} color={color} />
+              <Feather name="folder" size={18} color={color} />
             ),
         }}
       />
@@ -119,9 +135,9 @@ function ClassicTabLayout() {
           title: "Scripts",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="terminal" tintColor={color} size={22} />
+              <SymbolView name="terminal" tintColor={color} size={20} />
             ) : (
-              <Feather name="terminal" size={20} color={color} />
+              <Feather name="terminal" size={18} color={color} />
             ),
         }}
       />
@@ -131,21 +147,21 @@ function ClassicTabLayout() {
           title: "Tailnet",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="network" tintColor={color} size={22} />
+              <SymbolView name="network" tintColor={color} size={20} />
             ) : (
-              <Feather name="wifi" size={20} color={color} />
+              <Feather name="wifi" size={18} color={color} />
             ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
+          title: "Réglages",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="gearshape" tintColor={color} size={22} />
+              <SymbolView name="gearshape" tintColor={color} size={20} />
             ) : (
-              <Feather name="settings" size={20} color={color} />
+              <Feather name="settings" size={18} color={color} />
             ),
         }}
       />
