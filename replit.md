@@ -25,3 +25,25 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+### NexusControl (artifacts/nexus-control)
+- **Type**: Expo mobile app
+- **Stack**: React Native + Expo Router + React Query + react-native-svg + AsyncStorage
+- **Purpose**: Mobile app to manage an Android phone-server via HTTP/HTTPS REST API + WebSockets exposed by Tailscale Serve
+- **Screens**:
+  - `app/(tabs)/index.tsx` (alias: services.tsx) — Manage services (start/stop), real-time logs via WebSocket
+  - `app/(tabs)/monitoring.tsx` — System monitoring (CPU, RAM, storage, battery, network) with live charts via WebSocket
+  - `app/(tabs)/files.tsx` — File manager (browse, download, delete) with search
+  - `app/(tabs)/scripts.tsx` — Script runner with live log stream via WebSocket modal
+  - `app/(tabs)/tailnet.tsx` — Tailscale device list + tailnet status
+  - `app/(tabs)/settings.tsx` — Server URL / WebSocket URL configuration (persisted to AsyncStorage)
+- **Key files**:
+  - `lib/api.ts` — Full REST API client (ApiClient class)
+  - `context/ServerContext.tsx` — Server config context with AsyncStorage persistence
+  - `hooks/useApiClient.ts` — React hook returning the ApiClient instance
+  - `hooks/useWebSocket.ts` — WebSocket hook with auto-connect/disconnect
+  - `constants/colors.ts` — Dark theme color palette (navy/cyan)
+- **Design**: Dark navy (#0a0e1a) + cyan accent (#00d4ff) + Inter font
+- **Auth**: Via Tailscale identity (no SSH, no shell, no Termux)

@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "c0O6o6u9f9GEVnDADDgjb"
+uri = "file://artifacts/nexus-control/assets/images/icon.png"
+type = "image"
+title = "nexuscontrol app icon"
