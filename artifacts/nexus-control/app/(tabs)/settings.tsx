@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Platform,
   Alert,
+  Image,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -146,14 +147,16 @@ export default function SettingsScreen() {
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>About</Text>
         <Card>
-          <View style={styles.aboutRow}>
-            <View style={[styles.aboutIcon, { backgroundColor: "#0c2a3b" }]}>
-              <Feather name="info" size={16} color={colors.primary} />
-            </View>
-            <View style={styles.aboutInfo}>
-              <Text style={[styles.aboutTitle, { color: colors.foreground }]}>NexusControl</Text>
-              <Text style={[styles.aboutSub, { color: colors.mutedForeground }]}>v1.0.0 · Mobile Server Manager</Text>
-            </View>
+          <View style={styles.logoBlock}>
+            <Image
+              source={require("@/assets/images/logo.jpeg")}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+            <Text style={[styles.logoTitle, { color: colors.foreground }]}>NexusControl</Text>
+            <Text style={[styles.logoVersion, { color: colors.mutedForeground }]}>
+              v1.0.0 · Mobile Server Manager
+            </Text>
           </View>
           <Divider />
           <View style={styles.aboutRow}>
@@ -229,6 +232,25 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   saveBtnText: { fontSize: 15, fontFamily: "Inter_600SemiBold" },
+  logoBlock: {
+    alignItems: "center",
+    paddingVertical: 8,
+    gap: 6,
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    borderRadius: 20,
+    marginBottom: 4,
+  },
+  logoTitle: {
+    fontSize: 18,
+    fontFamily: "Inter_700Bold",
+  },
+  logoVersion: {
+    fontSize: 12,
+    fontFamily: "Inter_400Regular",
+  },
   aboutRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   aboutIcon: {
     width: 36,
