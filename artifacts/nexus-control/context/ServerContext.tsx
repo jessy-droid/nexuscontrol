@@ -15,8 +15,8 @@ interface ServerContextValue {
 }
 
 const DEFAULT_CONFIG: ServerConfig = {
-  baseUrl: "https://your-server.tailnet.ts.net",
-  wsUrl: "wss://your-server.tailnet.ts.net",
+  baseUrl: "http://100.74.67.125:8080",
+  wsUrl: "ws://100.74.67.125:8080",
   name: "Android Server",
 };
 

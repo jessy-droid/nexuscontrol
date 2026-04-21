@@ -1,0 +1,12 @@
+[
+  {
+    "name": "api-server",
+    "command": "python3 server.py",
+    "description": "NexusControl API Server"
+  },
+  {
+    "name": "tailscaled",
+    "command": "tailscaled",
+    "description": "Tailscale daemon"
+  }
+]
